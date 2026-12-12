@@ -1,3 +1,5 @@
+import { REPO_URL } from "@/lib/brand";
+
 // Portable installs can't self-update in place (no installer, and Windows won't
 // let a running exe replace itself). Instead of dumping the user on the releases
 // page to hand-pick one of ~27 assets, deep-link the NSIS setup.exe for their
@@ -8,8 +10,7 @@
 // if asset names or the repo slug change, and it points at the immutable
 // `releases/download/v<version>/…` tag URL instead of a moving `latest` link.
 
-export const PORTABLE_RELEASES_URL =
-  "https://github.com/cjpais/Handy/releases/latest";
+export const PORTABLE_RELEASES_URL = `${REPO_URL}/releases/latest`;
 
 /**
  * Pick the NSIS installer URL for the running target out of the update manifest.

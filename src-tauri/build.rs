@@ -16,7 +16,8 @@ fn main() {
     // (Windows resolves DLLs from the exe directory, so it needs no rpath;
     // macOS links transcribe-cpp statically via the `metal` feature.)
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("linux") {
-        println!("cargo:rustc-link-arg=-Wl,-rpath,$ORIGIN/../lib/Handy:$ORIGIN/../lib");
+        let product = product_name();
+        println!("cargo:rustc-link-arg=-Wl,-rpath,$ORIGIN/../lib/{product}:$ORIGIN/../lib");
     }
 
     // CPAL (handy-recorder's and rodio's) links two CoreAudio functions that
@@ -37,6 +38,17 @@ fn main() {
     stage_vc_runtime_dlls();
 
     tauri_build::build()
+}
+
+/// `productName` from tauri.conf.json: deb/rpm install the runtime libs into `/usr/lib/<productName>`.
+fn product_name() -> String {
+    println!("cargo:rerun-if-changed=tauri.conf.json");
+    let conf = std::fs::read_to_string("tauri.conf.json").expect("read tauri.conf.json");
+    let conf: serde_json::Value = serde_json::from_str(&conf).expect("parse tauri.conf.json");
+    conf["productName"]
+        .as_str()
+        .expect("tauri.conf.json has a productName")
+        .to_string()
 }
 
 /// Link clang's compiler runtime, which provides `__isPlatformVersionAtLeast`.
