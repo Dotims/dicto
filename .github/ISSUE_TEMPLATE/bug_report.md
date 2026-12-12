@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Create a report to help us improve Handy
+about: Something in Dicto does not work as it should
 title: "[BUG] "
 labels: ["bug"]
 assignees: ""
@@ -8,7 +8,7 @@ assignees: ""
 
 ## Before You Submit
 
-**Please search [existing issues](https://github.com/cjpais/Handy/issues) to avoid duplicates.** Your bug may already be reported! Right now it's just me maintaining this project so many issues can be overwhelming! Help me out by checking first.
+Search [existing issues](https://github.com/Dotims/dicto/issues) first. If the bug is in Handy too, it may already be reported or fixed [upstream](https://github.com/cjpais/Handy/issues).
 
 ## Bug Description
 
