@@ -26,7 +26,7 @@ Dicto keeps its settings and history apart from Handy's (`~/.local/share/io.gith
 
 - **Shortcut**: `Ctrl+Alt+Space` on Linux, `Ctrl+Space` on Windows, `Option+Space` on macOS. Change it in Settings → General.
 - **Shortcut Behavior**: Hold records while you hold the key, Toggle starts on one press and stops on the next, Auto does both.
-- **Languages**: pick the languages you dictate in during setup or in Settings → Languages; the tray menu switches the dictation language.
+- **Languages**: pick the languages you dictate in during setup or in Settings → General → Languages; the tray menu switches the dictation language.
 - **Last transcript**: tray menu → Copy Last Transcript, the Paste Last Transcript shortcut, or Settings → History.
 - **Tray**: Dicto lives in the system tray (the menu bar on macOS). Closing the window keeps it running.
 
