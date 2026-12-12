@@ -1,4 +1,4 @@
-/* Handy Colors: every color the app uses comes from here. Pick by job:
+/* Dicto colors: every color the app uses comes from here. Pick by job:
  * greys (ink-2, ink-3, line-strong, line, wash) for text, edges and fills;
  * logo-primary / background-ui for brand and primary actions; plum for keys
  * and picks (onboarding); moss / warning / error (+ -wash) for status.
@@ -14,12 +14,12 @@
      in App.css reference these, so a hex value lives in exactly one place. */
   --light-color-text: #0f0f0f;
   --light-color-background: #fbfbfb;
-  --light-color-logo-primary: #faa2ca;
-  --light-color-logo-stroke: #382731;
+  --light-color-logo-primary: #a5b4fc;
+  --light-color-logo-stroke: #252a40;
 
   --dark-color-text: #fbfbfb;
   --dark-color-background: #2c2b29;
-  --dark-color-logo-primary: #f28cbb;
+  --dark-color-logo-primary: #91a7ff;
 
   /* Status colors. Each has a -wash tint below. */
   --light-color-warning: #d97706;
@@ -27,7 +27,7 @@
   --dark-color-warning: #fbbf24;
   --dark-color-error: #f87171;
 
-  /* Success. Pink already means "recording", so it gets its own hue. */
+  /* Success. Blue already means "recording", so it gets its own hue. */
   --light-color-moss: #2f7d5b;
   --dark-color-moss: #86c9a4;
 
@@ -75,8 +75,8 @@
     ),
     #1f1a1e;
 
-  /* The wordmark. Dark mode outlines it in white to cut down on pinks. */
-  --light-color-wordmark: var(--light-color-logo-primary);
+  /* The wordmark: the strong blue on light, the soft one on dark. */
+  --light-color-wordmark: var(--color-background-ui);
   --light-color-wordmark-stroke: var(--light-color-logo-stroke);
   --dark-color-wordmark: var(--dark-color-logo-primary);
   --dark-color-wordmark-stroke: var(--dark-color-text);
@@ -127,7 +127,7 @@
   );
 
   /* Tokens that do not change between light and dark */
-  --color-background-ui: #da5893;
+  --color-background-ui: #4c6ef5;
   --color-mid-gray: #808080;
 
   /* Active palette — defaults to light, follows the OS via the media query
@@ -253,15 +253,15 @@
   :root {
     --dark-color-demo-window: #343332;
     --light-demo-wallpaper:
-      radial-gradient(110% 80% at 90% 105%, #fbcfe3 0%, transparent 60%),
+      radial-gradient(110% 80% at 90% 105%, #d0d8fc 0%, transparent 60%),
       radial-gradient(90% 80% at 5% -5%, #ded7f4 0%, transparent 62%), #f0ebf6;
     --dark-demo-wallpaper:
-      radial-gradient(110% 80% at 90% 105%, #533543 0%, transparent 60%),
+      radial-gradient(110% 80% at 90% 105%, #3a3c55 0%, transparent 60%),
       radial-gradient(90% 80% at 5% -5%, #403658 0%, transparent 62%), #1f1a1e;
     --light-demo-pill-shadow:
-      0 0 0 1px rgba(218, 88, 147, 0.16), 0 10px 26px -10px rgba(0, 0, 0, 0.35);
+      0 0 0 1px rgba(76, 110, 245, 0.16), 0 10px 26px -10px rgba(0, 0, 0, 0.35);
     --dark-demo-pill-shadow:
-      0 0 0 1px rgba(242, 140, 187, 0.2), 0 10px 26px -10px rgba(0, 0, 0, 0.6);
+      0 0 0 1px rgba(145, 167, 255, 0.2), 0 10px 26px -10px rgba(0, 0, 0, 0.6);
     --light-color-moss-wash: #e3ece8;
     --dark-color-moss-wash: #39413a;
     --light-color-warning-wash: #f7ebde;
@@ -277,9 +277,9 @@
        pair and the same theme switching as the tokens above. */
     --light-color-ink-2: rgba(15, 15, 15, 0.6);
     --dark-color-ink-2: rgba(251, 251, 251, 0.6);
-    --light-color-plum-pick: rgba(56, 39, 49, 0.6);
+    --light-color-plum-pick: rgba(37, 42, 64, 0.6);
     --dark-color-plum-pick: rgba(251, 251, 251, 0.6);
-    --light-color-plum-faint: rgba(56, 39, 49, 0.22);
+    --light-color-plum-faint: rgba(37, 42, 64, 0.22);
     --dark-color-plum-faint: rgba(251, 251, 251, 0.22);
 
     --color-ink-2: var(--light-color-ink-2);
