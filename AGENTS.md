@@ -2,6 +2,17 @@
 
 This file provides guidance to AI coding assistants working with code in this repository.
 
+## Dicto fork
+
+This repository is Dicto, a fork of Handy (`upstream` remote, push disabled; `origin` is `Dotims/dicto`). Keep the diff against upstream small so `git fetch upstream && git merge upstream/main` stays easy. On conflicts keep Dicto's side for the README, names, icons, colors, updater settings and CI signing.
+
+- **Name and links** live in `src-tauri/src/brand.rs` and `src/lib/brand.ts`. Translations and most code still say "Handy": `src/i18n/index.ts` swaps it for `APP_NAME` when the locales load, so never rename it in translation files. Internal names (`handy` crate, `HANDY_*` variables, log file) stay as upstream has them.
+- **App identity** is in `src-tauri/tauri.conf.json`: productName `Dicto`, mainBinaryName `dicto`, identifier `io.github.dotims.dicto`, Dicto's updater public key and endpoint. `build.rs` reads productName for the Linux rpath (`/usr/lib/Dicto`).
+- **Brand assets**: Handy's name, logo, icon and brand assets may not be used by forks. App icons in `src-tauri/icons/` come from a 1024 px master through `bun tauri icon`; tray PNGs are in `src-tauri/resources/`; the UI mark is `src/components/icons/glyph.ts`; colors are in `src/styles/theme.css` (blue, where Handy is pink).
+- **Version**: Dicto has its own semver, from 0.11.0 (forked at Handy 0.10.3). Bump `tauri.conf.json`, `Cargo.toml` and `package.json` together.
+- **CI and releases**: builds are not code-signed (no Apple, Azure or RPM keys; macOS gets an ad-hoc signature). `createUpdaterArtifacts` is off in `tauri.conf.json`, so local builds need no key; the Release workflow turns it on and signs with the `TAURI_SIGNING_PRIVATE_KEY` secret. Run the Build Test workflow on a branch to build all platforms.
+- **Added in the fork**: the Paste Last Transcript shortcut and the `--paste-last-transcript` / `--copy-last-transcript` flags (`src-tauri/src/last_transcript.rs`), the engine time log line in `managers/transcription.rs`, and `src-tauri/examples/replay.rs` for replaying recordings offline.
+
 ## Development Commands
 
 **Prerequisites:**
@@ -203,14 +214,16 @@ Handy supports command-line parameters on all platforms for integration with scr
 
 **Implementation:** `cli.rs` (definitions), `main.rs` (parsing), `lib.rs` (applying), `signal_handle.rs` (shared logic)
 
-| Flag                     | Description                                                                             |
-| ------------------------ | --------------------------------------------------------------------------------------- |
-| `--toggle-transcription` | Toggle recording on/off; starts it if Handy isn't running                               |
-| `--toggle-post-process`  | Toggle recording with post-processing on/off                                            |
-| `--cancel`               | Cancel the current operation on a running instance                                      |
-| `--start-hidden`         | Launch without showing the main window (honored even with `--no-tray`)                  |
-| `--no-tray`              | Launch without system tray (closing the window quits; on macOS Handy stays in the Dock) |
-| `--debug`                | Enable debug mode with verbose (Trace) logging                                          |
+| Flag                      | Description                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------------- |
+| `--toggle-transcription`  | Toggle recording on/off; starts it if Handy isn't running                               |
+| `--toggle-post-process`   | Toggle recording with post-processing on/off                                            |
+| `--cancel`                | Cancel the current operation on a running instance                                      |
+| `--paste-last-transcript` | Paste the latest transcript into the focused app (running instance only)                |
+| `--copy-last-transcript`  | Copy the latest transcript to the clipboard (running instance only)                     |
+| `--start-hidden`          | Launch without showing the main window (honored even with `--no-tray`)                  |
+| `--no-tray`               | Launch without system tray (closing the window quits; on macOS Handy stays in the Dock) |
+| `--debug`                 | Enable debug mode with verbose (Trace) logging                                          |
 
 **Key design decisions:**
 
