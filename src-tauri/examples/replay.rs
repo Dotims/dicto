@@ -142,10 +142,9 @@ fn run(args: Args) -> Result<(), String> {
         let took = started.elapsed().as_secs_f32();
         match result {
             Ok(t) => println!(
-                "{name}: {audio_s:.2} s audio in {took:.2} s (encode {:.0} ms, decode {:.0} ms, {} tokens): {}",
+                "{name}: {audio_s:.2} s audio in {took:.2} s (encode {:.0} ms, decode {:.0} ms): {}",
                 t.timings.encode_ms,
                 t.timings.decode_ms,
-                t.tokens.len(),
                 t.text.trim()
             ),
             Err(e) => println!("{name}: failed after {took:.2} s: {e}"),

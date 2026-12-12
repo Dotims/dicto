@@ -1413,20 +1413,18 @@ fn engine_error(e: EngineError) -> anyhow::Error {
 /// transcript passes through untouched.
 /// The engine's own share of a batch transcription, so a slow one shows whether the model or something around it took the time.
 fn log_engine_time(transcripts: &[Transcript]) {
-    let (mut mel, mut encode, mut decode, mut tokens) = (0.0_f32, 0.0_f32, 0.0_f32, 0_usize);
+    let (mut mel, mut encode, mut decode) = (0.0_f32, 0.0_f32, 0.0_f32);
     for transcript in transcripts {
         mel += transcript.timings.mel_ms;
         encode += transcript.timings.encode_ms;
         decode += transcript.timings.decode_ms;
-        tokens += transcript.tokens.len();
     }
     info!(
-        "Engine time over {} run(s): mel {:.0} ms, encode {:.0} ms, decode {:.0} ms, {} tokens",
+        "Engine time over {} run(s): mel {:.0} ms, encode {:.0} ms, decode {:.0} ms",
         transcripts.len(),
         mel,
         encode,
-        decode,
-        tokens
+        decode
     );
 }
 
