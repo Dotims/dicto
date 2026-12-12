@@ -399,6 +399,7 @@
       "title": "模型",
       "changeLanguages": "更改语言",
       "sections": {
+        "best": "最适合您的语言",
         "yours": "在这台电脑上",
         "fits": "适合您的语言",
         "untested": "未测试"

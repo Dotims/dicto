@@ -399,6 +399,7 @@
       "title": "Modely",
       "changeLanguages": "Změnit jazyky",
       "sections": {
+        "best": "Nejlepší pro vaše jazyky",
         "yours": "V tomto počítači",
         "fits": "Pro vaše jazyky",
         "untested": "Netestováno"

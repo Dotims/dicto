@@ -399,6 +399,7 @@
       "title": "Modelli",
       "changeLanguages": "Cambia lingue",
       "sections": {
+        "best": "I migliori per le tue lingue",
         "yours": "Su questo computer",
         "fits": "Per le tue lingue",
         "untested": "Non testati"

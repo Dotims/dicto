@@ -399,6 +399,7 @@
       "title": "Model",
       "changeLanguages": "Ubah bahasa",
       "sections": {
+        "best": "Terbaik untuk bahasa Anda",
         "yours": "Di komputer ini",
         "fits": "Untuk bahasa Anda",
         "untested": "Belum diuji"

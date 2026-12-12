@@ -399,6 +399,7 @@
       "title": "모델",
       "changeLanguages": "언어 변경",
       "sections": {
+        "best": "선택한 언어에 가장 좋은 모델",
         "yours": "이 컴퓨터에 있는 모델",
         "fits": "선택한 언어용",
         "untested": "테스트되지 않음"

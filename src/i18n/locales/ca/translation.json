@@ -399,6 +399,7 @@
       "title": "Models",
       "changeLanguages": "Canvia les llengües",
       "sections": {
+        "best": "Els millors per a les vostres llengües",
         "yours": "En aquest ordinador",
         "fits": "Per a les vostres llengües",
         "untested": "Sense provar"

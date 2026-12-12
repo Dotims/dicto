@@ -83,8 +83,43 @@ export const ModelsSettings: React.FC<ModelsSettingsProps> = ({
     </button>
   );
 
+  const yours: TableSection = {
+    key: "yours",
+    label: (
+      <>
+        {t("settings.models.sections.yours")}
+        <Rescan />
+      </>
+    ),
+    rows: more ? lists.yours : lists.yours.slice(0, YOURS_LIMIT),
+    after: lists.yours.length ? (
+      moreButton
+    ) : (
+      <Note>{t("settings.models.emptyYours")}</Note>
+    ),
+  };
+  // Every model on disk is pinned: "yours" goes, and Rescan moves up.
+  const allPinned = !lists.yours.length && lists.onDisk > 0;
+  const best: TableSection = {
+    key: "best",
+    label: (
+      <>
+        {t("settings.models.sections.best")}
+        {allPinned && <Rescan />}
+      </>
+    ),
+    rows: searching ? keep(lists.best) : lists.best,
+  };
+  // With nothing on disk, the empty note's "pick one below" points at the pinned ones.
+  const top = !lists.onDisk
+    ? [yours, best]
+    : allPinned
+      ? [best]
+      : [best, yours];
+
   const sections: TableSection[] = searching
     ? [
+        best,
         {
           key: "yours",
           label: t("settings.models.sections.yours"),
@@ -108,21 +143,7 @@ export const ModelsSettings: React.FC<ModelsSettingsProps> = ({
         },
       ]
     : [
-        {
-          key: "yours",
-          label: (
-            <>
-              {t("settings.models.sections.yours")}
-              <Rescan />
-            </>
-          ),
-          rows: more ? lists.yours : lists.yours.slice(0, YOURS_LIMIT),
-          after: lists.yours.length ? (
-            moreButton
-          ) : (
-            <Note>{t("settings.models.emptyYours")}</Note>
-          ),
-        },
+        ...top,
         {
           key: "fits",
           label: t("settings.models.sections.fits"),

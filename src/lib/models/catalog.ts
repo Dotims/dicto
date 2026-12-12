@@ -156,7 +156,7 @@ export interface ModelRow {
   wait: number | undefined;
 }
 
-interface ModelGroups {
+export interface ModelGroups {
   /** The picks, in order. */
   picks: ModelRow[];
   /** The rest that speak every one of your languages, best value first. */
@@ -202,6 +202,16 @@ export const groupModels = (
       ),
   };
 };
+
+/** How many models the Models page pins above the rest. */
+export const PINNED_COUNT = 3;
+
+/** The best for your languages: the picks, then the best value after them. */
+export const pinnedModels = (
+  groups: ModelGroups,
+  count = PINNED_COUNT,
+): CatalogModel[] =>
+  [...groups.picks, ...groups.others].slice(0, count).map((r) => r.model);
 
 /* ---------------- speed on this computer (Try it) ---------------- */
 

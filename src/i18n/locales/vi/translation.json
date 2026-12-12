@@ -399,6 +399,7 @@
       "title": "Mô hình",
       "changeLanguages": "Đổi ngôn ngữ",
       "sections": {
+        "best": "Tốt nhất cho các ngôn ngữ của bạn",
         "yours": "Trên máy tính này",
         "fits": "Cho các ngôn ngữ của bạn",
         "untested": "Chưa kiểm thử"

@@ -399,6 +399,7 @@
       "title": "Modellek",
       "changeLanguages": "Nyelvek módosítása",
       "sections": {
+        "best": "A legjobbak a nyelveidhez",
         "yours": "Ezen a számítógépen",
         "fits": "A nyelveidhez",
         "untested": "Nem tesztelt"

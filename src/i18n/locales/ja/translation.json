@@ -399,6 +399,7 @@
       "title": "モデル",
       "changeLanguages": "言語を変更",
       "sections": {
+        "best": "選んだ言語に最適",
         "yours": "このコンピューター上",
         "fits": "選んだ言語向け",
         "untested": "未テスト"

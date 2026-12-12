@@ -399,6 +399,7 @@
       "title": "Modeller",
       "changeLanguages": "Ändra språk",
       "sections": {
+        "best": "Bäst för dina språk",
         "yours": "På den här datorn",
         "fits": "För dina språk",
         "untested": "Ej testade"

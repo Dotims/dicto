@@ -399,6 +399,7 @@
       "title": "Modeller",
       "changeLanguages": "Dilleri değiştir",
       "sections": {
+        "best": "Dilleriniz için en iyiler",
         "yours": "Bu bilgisayarda",
         "fits": "Dilleriniz için",
         "untested": "Test edilmemiş"

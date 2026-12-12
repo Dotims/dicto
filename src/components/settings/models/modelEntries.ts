@@ -7,6 +7,7 @@ import { areModelsLocked } from "@/stores/transcriptionJobsStore";
 import { useSettings } from "@/hooks/useSettings";
 import { useModelCatalog } from "@/hooks/useModelCatalog";
 import { averageError, type Grading } from "@/lib/models/grading";
+import { pinnedModels } from "@/lib/models/catalog";
 import { downloadStateOf } from "@/lib/models/downloadState";
 import type { TableModel } from "@/components/shared/modelTable/context";
 import {
@@ -25,8 +26,12 @@ export type Facts = Grading & {
 };
 
 export interface Lists {
-  /** On disk: the one in use first, then best fit; custom and old last. */
+  /** The best for your languages, pinned above the rest, on disk or not. */
+  best: Entry[];
+  /** On disk and not pinned: the one in use first, then best fit; custom and old last. */
   yours: Entry[];
+  /** Models on disk, the pinned ones included. */
+  onDisk: number;
   /** Curated, not on disk, hearing all your languages: the picks first. */
   fits: Entry[];
   /** Curated, not on disk, missing one of your languages. */
@@ -83,7 +88,21 @@ export const useModelEntries = () => {
     // A download stays where it was pressed until it's done.
     const onDisk = (e: Entry) => !!infoById.get(e.id)?.is_downloaded;
     const byFit = (a: Entry, b: Entry) => facts.rankOf(a) - facts.rankOf(b);
-    const yours = entries
+    // A pinned model found on disk in another quant pins that file, ready to use.
+    const best = pinnedModels(groups)
+      .map((m) => {
+        const files = entries.filter((e) => e.model?.id === m.id);
+        return (
+          files.find((e) => e.id === current) ??
+          files.find(onDisk) ??
+          files.find((e) => e.kind === "curated") ??
+          files[0]
+        );
+      })
+      .filter((e): e is Entry => !!e);
+    const pinned = new Set(best.map((e) => e.id));
+    const unpinned = entries.filter((e) => !pinned.has(e.id));
+    const yours = unpinned
       .filter(onDisk)
       .sort(
         (a, b) =>
@@ -91,15 +110,17 @@ export const useModelEntries = () => {
           KIND_ORDER[a.kind] - KIND_ORDER[b.kind] ||
           byFit(a, b),
       );
-    const rest = entries.filter((e) => !onDisk(e));
+    const rest = unpinned.filter((e) => !onDisk(e));
     const curated = rest.filter((e) => e.kind === "curated").sort(byFit);
     return {
+      best,
       yours,
+      onDisk: entries.filter(onDisk).length,
       fits: curated.filter((e) => !facts.missing(e.model).length),
       partial: curated.filter((e) => facts.missing(e.model).length > 0),
       untested: rest.filter((e) => e.kind !== "curated").sort(byFit),
     };
-  }, [entries, infos, current, facts]);
+  }, [entries, infos, current, facts, groups]);
 
   return { facts, lists };
 };
