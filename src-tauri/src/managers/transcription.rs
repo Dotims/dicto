@@ -1197,6 +1197,7 @@ impl TranscriptionManager {
                     (vec![transcript], setup)
                 }
             };
+        log_engine_time(&transcripts);
         let (text, model_detected_language) = join_chunks(transcripts);
         Ok(RunOutcome {
             setup,
@@ -1410,6 +1411,25 @@ fn engine_error(e: EngineError) -> anyhow::Error {
 /// detected language (Whisper's audio-based LID, auto mode only; `None` when a
 /// language hint was passed). Chunks that disagree leave it unknown. A single
 /// transcript passes through untouched.
+/// The engine's own share of a batch transcription, so a slow one shows whether the model or something around it took the time.
+fn log_engine_time(transcripts: &[Transcript]) {
+    let (mut mel, mut encode, mut decode, mut tokens) = (0.0_f32, 0.0_f32, 0.0_f32, 0_usize);
+    for transcript in transcripts {
+        mel += transcript.timings.mel_ms;
+        encode += transcript.timings.encode_ms;
+        decode += transcript.timings.decode_ms;
+        tokens += transcript.tokens.len();
+    }
+    info!(
+        "Engine time over {} run(s): mel {:.0} ms, encode {:.0} ms, decode {:.0} ms, {} tokens",
+        transcripts.len(),
+        mel,
+        encode,
+        decode,
+        tokens
+    );
+}
+
 fn join_chunks(transcripts: Vec<Transcript>) -> (String, Option<String>) {
     let language = agreed_language(&transcripts);
     let text = match <[Transcript; 1]>::try_from(transcripts) {
