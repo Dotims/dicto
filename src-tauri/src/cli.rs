@@ -27,6 +27,16 @@ pub struct CliArgs {
     #[arg(long)]
     pub cancel: bool,
 
+    /// Paste the latest transcript into the focused app (sent to the running
+    /// instance; does nothing if it isn't running yet)
+    #[arg(long)]
+    pub paste_last_transcript: bool,
+
+    /// Copy the latest transcript to the clipboard (sent to the running
+    /// instance; does nothing if it isn't running yet)
+    #[arg(long)]
+    pub copy_last_transcript: bool,
+
     /// Enable debug mode with verbose logging
     #[arg(long)]
     pub debug: bool,

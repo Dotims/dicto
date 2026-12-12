@@ -348,6 +348,10 @@
           "transcribe_with_post_process": {
             "name": "Utófeldolgozás billentyűparancsa",
             "description": "Opcionális: külön billentyűparancs, amely az átiratra mindig AI-alapú utófeldolgozást alkalmaz."
+          },
+          "paste_last_transcript": {
+            "name": "Utolsó átirat beillesztése",
+            "description": "Újra beilleszti az utolsó átiratot, ha rossz ablakba került."
           }
         },
         "errors": {
