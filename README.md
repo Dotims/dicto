@@ -8,6 +8,7 @@ Dicto is a fork of [Handy](https://github.com/cjpais/Handy) by CJ Pais and contr
 
 - A **Paste Last Transcript** shortcut (Settings → General; default `Ctrl+Alt+Shift+V`, `Option+Shift+V` on macOS), for when the text went to the wrong window.
 - `--paste-last-transcript` and `--copy-last-transcript` flags, to bind in your desktop's own shortcut settings.
+- Settings → Models pins the three best models for your languages at the top: the recommended one, the faster one, and the best value after them, downloaded or not.
 - The log records how long the model spent encoding and decoding each dictation, so a slow one can be explained.
 - `examples/replay.rs`, which runs saved recordings through a model offline, to measure a slow case.
 - Updates come from this repository's releases, signed with Dicto's own key.

@@ -32,7 +32,7 @@ export interface Lists {
   yours: Entry[];
   /** Models on disk, the pinned ones included. */
   onDisk: number;
-  /** Curated, not on disk, hearing all your languages: the picks first. */
+  /** Curated, not on disk, not pinned, hearing all your languages: best fit first. */
   fits: Entry[];
   /** Curated, not on disk, missing one of your languages. */
   partial: Entry[];

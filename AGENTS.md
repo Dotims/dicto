@@ -11,7 +11,7 @@ This repository is Dicto, a fork of Handy (`upstream` remote, push disabled; `or
 - **Brand assets**: Handy's name, logo, icon and brand assets may not be used by forks. App icons in `src-tauri/icons/` come from a 1024 px master through `bun tauri icon`; tray PNGs are in `src-tauri/resources/`; the UI mark is `src/components/icons/glyph.ts`; colors are in `src/styles/theme.css` (blue, where Handy is pink).
 - **Version**: Dicto has its own semver, from 0.11.0 (forked at Handy 0.10.3). Bump `tauri.conf.json`, `Cargo.toml` and `package.json` together.
 - **CI and releases**: builds are not code-signed (no Apple, Azure or RPM keys; macOS gets an ad-hoc signature). `createUpdaterArtifacts` is off in `tauri.conf.json`, so local builds need no key; the Release workflow turns it on and signs with the `TAURI_SIGNING_PRIVATE_KEY` secret. Run the Build Test workflow on a branch to build all platforms.
-- **Added in the fork**: the Paste Last Transcript shortcut and the `--paste-last-transcript` / `--copy-last-transcript` flags (`src-tauri/src/last_transcript.rs`), the engine time log line in `managers/transcription.rs`, and `src-tauri/examples/replay.rs` for replaying recordings offline.
+- **Added in the fork**: the Paste Last Transcript shortcut and the `--paste-last-transcript` / `--copy-last-transcript` flags (`src-tauri/src/last_transcript.rs`), the engine time log line in `managers/transcription.rs`, `src-tauri/examples/replay.rs` for replaying recordings offline, and the Models page's pinned "Best for your languages" section (`pinnedModels` in `src/lib/models/catalog.ts`, used by `components/settings/models/modelEntries.ts`; `bun run test:models` checks it).
 
 ## Development Commands
 
