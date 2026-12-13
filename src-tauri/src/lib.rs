@@ -859,6 +859,8 @@ pub fn run(cli_args: CliArgs) {
         .plugin(
             LogBuilder::new()
                 .level(log::LevelFilter::Trace) // Set to most verbose level globally
+                // Its debug lines (one per latency query while recording) fill the file in about a minute.
+                .level_for("pulseaudio", log::LevelFilter::Info)
                 .max_file_size(500_000)
                 .rotation_strategy(RotationStrategy::KeepOne)
                 .clear_targets()
