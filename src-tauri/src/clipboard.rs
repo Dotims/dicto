@@ -781,24 +781,66 @@ fn send_key_combo_via_xdotool(paste_method: &PasteMethod) -> Result<(), String> 
     Ok(())
 }
 
+/// Longest an external paste script may run before Handy stops it.
+const EXTERNAL_SCRIPT_TIMEOUT: Duration = Duration::from_secs(10);
+
 /// Pastes text by invoking an external script.
 /// The script receives the text to paste as a single argument.
 fn paste_via_external_script(text: &str, script_path: &str) -> Result<(), String> {
     info!("Pasting via external script: {}", script_path);
+    run_external_script(text, script_path, EXTERNAL_SCRIPT_TIMEOUT)
+}
 
+fn run_external_script(text: &str, script_path: &str, timeout: Duration) -> Result<(), String> {
     // Do not capture the script's stdio. Wayland clipboard helpers such as
     // wl-copy may fork a background selection daemon that inherits those file
     // descriptors; waiting for captured output would then block until the
     // clipboard selection is replaced instead of returning after the script
     // itself exits.
     use std::process::Stdio;
-    let status = Command::new(script_path)
+    let mut command = Command::new(script_path);
+    command
         .arg(text)
         .stdin(Stdio::null())
         .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .status()
+        .stderr(Stdio::null());
+    // Its own process group, so a timeout also stops the helpers it started.
+    #[cfg(unix)]
+    std::os::unix::process::CommandExt::process_group(&mut command, 0);
+    let mut child = command
+        .spawn()
         .map_err(|e| format!("Failed to execute external script '{}': {}", script_path, e))?;
+
+    // A script that never returns (e.g. `xclip -o` waiting on a clipboard owner
+    // that never answers) would hold PASTE_LOCK and stall every later paste.
+    let started = std::time::Instant::now();
+    let status = loop {
+        match child.try_wait() {
+            Ok(Some(status)) => break status,
+            Ok(None) if started.elapsed() < timeout => {
+                std::thread::sleep(Duration::from_millis(20));
+            }
+            Ok(None) => {
+                #[cfg(unix)]
+                // SAFETY: plain syscall; the group id is the child we just spawned.
+                unsafe {
+                    libc::kill(-(child.id() as libc::pid_t), libc::SIGKILL);
+                }
+                let _ = child.kill();
+                let _ = child.wait();
+                return Err(format!(
+                    "External script '{}' did not finish within {:?} and was stopped",
+                    script_path, timeout
+                ));
+            }
+            Err(e) => {
+                return Err(format!(
+                    "Failed to wait for external script '{}': {}",
+                    script_path, e
+                ))
+            }
+        }
+    };
 
     if !status.success() {
         return Err(format!(
@@ -1187,5 +1229,63 @@ e.g. 28:1 28:0 means pressing on the Enter button on a standard US keyboard.
             .expect("external script should return without waiting for its child");
         fs::remove_file(script_path).expect("remove external script");
         assert!(result.is_ok());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn external_script_that_hangs_is_stopped_with_its_children() {
+        use std::fs;
+        use std::os::unix::fs::PermissionsExt;
+
+        let dir = std::env::temp_dir().join(format!(
+            "handy-hanging-script-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .expect("system clock should be after UNIX_EPOCH")
+                .as_nanos()
+        ));
+        fs::create_dir_all(&dir).expect("create test dir");
+        let script_path = dir.join("paste.sh");
+        let pid_path = dir.join("child.pid");
+        // Like `xclip -o` stuck on a clipboard owner: a child that never returns.
+        fs::write(
+            &script_path,
+            format!(
+                "#!/bin/sh\nsleep 30 &\necho $! > '{}'\nwait\n",
+                pid_path.display()
+            ),
+        )
+        .expect("write hanging script");
+        let mut permissions = fs::metadata(&script_path)
+            .expect("read script metadata")
+            .permissions();
+        permissions.set_mode(0o700);
+        fs::set_permissions(&script_path, permissions).expect("make script executable");
+
+        let started = std::time::Instant::now();
+        let result = run_external_script(
+            "test",
+            script_path.to_str().unwrap(),
+            Duration::from_millis(300),
+        );
+        assert!(result.is_err(), "a hanging script must fail, not block");
+        assert!(started.elapsed() < Duration::from_secs(3));
+
+        let child: libc::pid_t = fs::read_to_string(&pid_path)
+            .expect("script wrote its child's pid")
+            .trim()
+            .parse()
+            .expect("pid is a number");
+        // SAFETY: signal 0 only checks whether the process exists. A killed
+        // orphan can linger as a zombie until it is reaped, so allow a moment.
+        let alive = || unsafe { libc::kill(child, 0) } == 0;
+        let deadline = std::time::Instant::now() + Duration::from_secs(1);
+        while alive() && std::time::Instant::now() < deadline {
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        let alive = alive();
+        fs::remove_dir_all(&dir).expect("remove test dir");
+        assert!(!alive, "the script's child must be stopped too");
     }
 }
